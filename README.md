@@ -1,0 +1,30 @@
+# Big Migration Lab 🧪
+
+A safe practice repo for learning how we change apps at Big 3: **make a branch, test it on your own computer, open a pull request**. Breaking things here is expected.
+
+The app is the **Big 3 Crew Wall**: a page of cards, one per person. Your first job is to add yours.
+
+👉 **Start with [GUIDE.md](GUIDE.md).**
+
+## Run it on your computer
+You need [Node.js](https://nodejs.org) (any version from 18 up). No install step.
+
+```bash
+npm start    # open http://localhost:4000
+npm test     # checks every card, same as GitHub does on your PR
+```
+
+## What's in here
+| Path | What it is |
+|---|---|
+| `crew/` | One file per person. **This is where you add your card.** |
+| `public/` | The web page (HTML, CSS, JavaScript) |
+| `server.js` | The tiny local web server behind `npm start` |
+| `scripts/check.js` | The "robot reviewer" behind `npm test` |
+| `.github/` | The automatic check on pull requests, and the PR template |
+| `CLAUDE.md` | Instructions Claude reads when you open this folder in Claude Code |
+
+## Branches
+- `main`: the "live" version. Only changes through an approved PR from `dev`.
+- `dev`: where finished work is tested together. **Your PRs go here.**
+- `feature/...`: your own branch for each change.

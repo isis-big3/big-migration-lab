@@ -1,0 +1,7 @@
+{
+  "name": "Example Person",
+  "role": "Copy this file to make your own card",
+  "emoji": "🎬",
+  "colour": "orange",
+  "message": "Hello from the Big Migration Lab! Make a branch, add your card, test it locally, then open a pull request."
+}
