@@ -8,6 +8,11 @@ You don't need to type Git commands. Open this folder in **Claude Code** and tel
 
 **Time:** about 30 minutes for Missions 1–3. Missions 4–5 are bonus.
 
+**The sites** (no login needed):
+- 🌍 Live site, built from `main`: https://big-migration-lab.vercel.app
+- 🧪 Dev site, built from `dev`: https://big-migration-lab-git-dev-big-3-media-projects.vercel.app
+- 🔍 Your own preview: every pull request gets one; Vercel posts the link as a comment on the PR.
+
 ---
 
 ## Before you start (once)
@@ -52,10 +57,11 @@ Then run the robot reviewer:
 On GitHub, open the PR link and look at:
 - **Files changed**: exactly the lines you changed (green = added).
 - **Checks**: the robot reviewer runs `npm test` for you. Wait for the green tick ✅.
+- **Preview**: after a minute, Vercel comments on your PR with a **Visit Preview** link. Open it: that's your change online, before anyone has merged it.
 
 Ask a reviewer (the lab admin, or a buddy) to approve it. Once approved, **you** click **Merge pull request** on GitHub.
 
-✅ **Done when** your PR shows **Merged** and your card is on the `dev` branch.
+✅ **Done when** your PR shows **Merged** and, a minute later, your card is on the [dev site](https://big-migration-lab-git-dev-big-3-media-projects.vercel.app). It reaches the [live site](https://big-migration-lab.vercel.app) when the lab admin merges `dev` into `main`.
 
 ---
 

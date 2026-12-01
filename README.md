@@ -24,6 +24,13 @@ npm test     # checks every card, same as GitHub does on your PR
 | `.github/` | The automatic check on pull requests, and the PR template |
 | `CLAUDE.md` | Instructions Claude reads when you open this folder in Claude Code |
 
+## Links
+| | |
+|---|---|
+| 🌍 **Live site** (`main`) | https://big-migration-lab.vercel.app |
+| 🧪 **Dev site** (`dev`) | https://big-migration-lab-git-dev-big-3-media-projects.vercel.app |
+| 🔍 **Your PR's preview** | Vercel posts it as a comment on your pull request |
+
 ## Deploys (Vercel)
 Vercel watches this repo. You never deploy by hand:
 - **Every pull request** gets its own **preview link** (Vercel posts it as a comment on the PR). Open it to see your change online before it's merged.
