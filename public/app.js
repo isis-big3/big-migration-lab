@@ -1,6 +1,9 @@
 const wall = document.getElementById('wall')
 const count = document.getElementById('count')
-document.getElementById('where').textContent = location.host
+const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname)
+document.querySelector('footer').textContent = isLocal
+  ? `Running locally at ${location.host}. Edit a card, save, then refresh this page to see it.`
+  : `Deployed by Vercel at ${location.host}.`
 
 function el(tag, className, text) {
   const node = document.createElement(tag)

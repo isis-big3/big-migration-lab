@@ -4,9 +4,10 @@ const http = require('node:http')
 const fs = require('node:fs')
 const path = require('node:path')
 
+const { readCrew } = require('./lib/crew')
+
 const PORT = Number(process.env.PORT) || 4000
 const PUBLIC_DIR = path.join(__dirname, 'public')
-const CREW_DIR = path.join(__dirname, 'crew')
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -14,21 +15,6 @@ const TYPES = {
   '.js': 'text/javascript; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
-}
-
-// Reads every card in crew/ fresh on each request, so a saved change shows up on refresh.
-function readCrew() {
-  const cards = []
-  for (const file of fs.readdirSync(CREW_DIR).sort()) {
-    if (!file.endsWith('.json')) continue
-    try {
-      const card = JSON.parse(fs.readFileSync(path.join(CREW_DIR, file), 'utf8'))
-      cards.push({ ...card, file })
-    } catch (err) {
-      cards.push({ file, broken: true, error: err.message })
-    }
-  }
-  return cards
 }
 
 const server = http.createServer((req, res) => {
