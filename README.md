@@ -24,6 +24,13 @@ npm test     # checks every card, same as GitHub does on your PR
 | `.github/` | The automatic check on pull requests, and the PR template |
 | `CLAUDE.md` | Instructions Claude reads when you open this folder in Claude Code |
 
+## Deploys (Vercel)
+Vercel watches this repo. You never deploy by hand:
+- **Every pull request** gets its own **preview link** (Vercel posts it as a comment on the PR). Open it to see your change online before it's merged.
+- **`dev`** has its own preview link: the "dev server" for testing everything together.
+- **`main`** is the live site. It only updates when a PR from `dev` into `main` is merged.
+- Vercel runs `npm test` first. If a card is broken, the deploy fails and the live site stays as it was.
+
 ## Branches
 - `main`: the "live" version. Only changes through an approved PR from `dev`.
 - `dev`: where finished work is tested together. **Your PRs go here.**
