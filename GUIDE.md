@@ -1,98 +1,101 @@
 # Big Migration Lab: your missions
 
-You'll practise the same workflow we'll use for the new Big 3 website:
+You'll practise the basics of working on an app with Git and GitHub:
 
-> **branch → change → test locally → commit & push → pull request into `dev` → review → merge**
+> **get the code → run it on your computer → change it → commit & push → see it live → pull everyone else's changes**
 
-You don't need to type Git commands. Open this folder in **Claude Code** and tell Claude what you want. The prompts below are ready to copy. Claude already knows the rules for this repo (they're in `CLAUDE.md`).
+You don't need to type Git commands. Open **Claude Code** and tell Claude what you want. The prompts below are ready to copy. Claude already knows the rules for this repo (they're in `CLAUDE.md`).
 
-**Time:** about 30 minutes for Missions 1–3. Missions 4–5 are bonus.
+**Time:** about 30 minutes. Missions 5–6 are bonus.
 
-**The sites** (no login needed):
-- 🌍 Live site, built from `main`: https://big-migration-lab.vercel.app
-- 🧪 Dev site, built from `dev`: https://big-migration-lab-git-dev-big-3-media-projects.vercel.app
-- 🔍 Your own preview: every pull request gets one; Vercel posts the link as a comment on the PR.
+**The live site** (no login needed): https://big-migration-lab.vercel.app
+It updates by itself about a minute after anyone pushes to `main`.
 
 ---
 
 ## Before you start (once)
 1. Accept the GitHub invite to the repo (check your email).
-2. In Claude Code, start a new session on the **Big Migration Lab** repo, on the **`dev`** branch.
-3. Say:
-   > "Pull the latest changes from dev, then tell me in plain English which branch I'm on."
+2. Install [Node.js](https://nodejs.org) if you don't have it (the "LTS" button).
 
 ---
 
-## Mission 1: Make your branch 🌿
-A branch is your own copy to experiment in. Nothing you do here touches anyone else's work.
+## Mission 1: Get the code onto your computer 📥
+> "Clone github.com/isis-big3/big-migration-lab into my Documents folder and open it."
 
-> "Create a branch called feature/&lt;your-first-name&gt;-card from dev and switch to it."
+This downloads the whole project, plus its history, into a folder on your computer. You only clone once.
 
-✅ **Done when** Claude confirms you're on `feature/<your-name>-card`.
+✅ **Done when** you have a `big-migration-lab` folder in Documents.
 
 ---
 
-## Mission 2: Add your card and test it locally 🧪
-> "Add my card to the crew wall. Copy crew/example.json to crew/&lt;first-last&gt;.json. My name is ___, my role is ___, my emoji is ___, my colour is ___ (orange, blue, purple, green, pink or yellow) and my message is: ___"
-
-Then test it on your own computer:
-
+## Mission 2: Run it on your computer 🖥️
 > "Start the app with npm start and give me the link."
 
-Open **http://localhost:4000**. Can you see your card? Try changing your message or colour, save, and refresh the page.
+Open **http://localhost:4000**. This is the app running on *your* computer, not the internet. Only you can see it.
 
-Then run the robot reviewer:
+✅ **Done when** you see the Big 3 Crew Wall in your browser.
+
+---
+
+## Mission 3: Add your card and test it 🧪
+> "Add my card to the crew wall. Copy crew/example.json to crew/&lt;first-last&gt;.json. My name is ___, my role is ___, my emoji is ___, my colour is ___ (orange, blue, purple, green, pink or yellow) and my message is: ___"
+
+Refresh **http://localhost:4000**. Can you see your card? Try changing your colour, save, and refresh again.
+
+Then run the robot checker:
 
 > "Run npm test and explain the result."
 
-✅ **Done when** you see your card in the browser and `npm test` says **"All cards look good!"**
+✅ **Done when** you see your card on your computer and `npm test` says **"All cards look good!"**
 
 ---
 
-## Mission 3: Save, upload, open a pull request 📬
-> "Show me what you changed in plain English. Check there are no API keys or .env files. Then commit with a clear message and push to my feature branch. Do not push to main or dev."
+## Mission 4: Commit, push, and see it live 🚀
+A **commit** is a save point with a note. **Push** uploads your save points to GitHub.
 
-> "Open a pull request from my feature branch into dev, and fill in the template."
+> "Show me what you changed in plain English. Check there are no API keys or .env files. Then commit with a clear message and push to main."
 
-On GitHub, open the PR link and look at:
-- **Files changed**: exactly the lines you changed (green = added).
-- **Checks**: the robot reviewer runs `npm test` for you. Wait for the green tick ✅.
-- **Preview**: after a minute, Vercel comments on your PR with a **Visit Preview** link. Open it: that's your change online, before anyone has merged it.
+Then:
+- On GitHub, click **Commits** to see your save point in the history.
+- After about a minute, open the **live site**: https://big-migration-lab.vercel.app. Your card is on the internet.
 
-Ask a reviewer (the lab admin, or a buddy) to approve it. Once approved, **you** click **Merge pull request** on GitHub.
-
-✅ **Done when** your PR shows **Merged** and, a minute later, your card is on the [dev site](https://big-migration-lab-git-dev-big-3-media-projects.vercel.app). It reaches the [live site](https://big-migration-lab.vercel.app) when the lab admin merges `dev` into `main`.
+✅ **Done when** your card is on the live site.
 
 ---
 
-## Bonus Mission 4: Break it, then undo it 💥
-The most useful skill: undoing a mistake.
+## Mission 5: Pull everyone else's changes 🔄
+Other people are pushing their cards too. Your computer doesn't get them automatically: you have to **pull**.
 
-> "Make a new branch called feature/&lt;your-name&gt;-oops from dev. Change my card's colour to 'rainbow', commit and push it, and open a PR into dev."
+> "Pull the latest changes from main, tell me in plain English what's new, then restart the app."
 
-Watch the **Checks** on the PR turn into a red ❌. Click **Details** to read why. Then:
+Refresh **http://localhost:4000**. You should now see everyone's cards, not just yours.
 
-> "Show me the recent commits on this branch and revert the one that broke it. Push the fix."
+> Tip: if a push ever says it was **rejected**, someone pushed before you. Ask Claude: "Pull the latest changes, then push again."
 
-Watch the check turn green again. (Then close this PR without merging; it was only practice.)
-
-✅ **Done when** you've seen red turn green.
+✅ **Done when** you see other people's cards on your computer.
 
 ---
 
-## Bonus Mission 5: The merge conflict 🤝
-Do this with a buddy. Each of you makes a branch from `dev` and changes the **same line** of `crew/example.json` (the `message`) to something different. Both open PRs into dev. The first one merges fine. The second one says **"This branch has conflicts"**.
+## Bonus Mission 6: Break it, then undo it 💥
+> "Change my card's colour to 'rainbow', commit and push it to main."
 
-> "My pull request has a merge conflict. Explain in plain English what each version says, and keep mine."
+Then look at:
+- **GitHub → Actions**: a red ❌. Click it to read why ("colour must be one of ...").
+- **The live site**: still shows your old card. Vercel runs the same check before it updates the site, so a broken change never goes live.
 
-✅ **Done when** the second PR merges too.
+Now undo it:
+
+> "Show me the recent commits and revert the one that broke my card. Push the fix to main."
+
+✅ **Done when** the ❌ turns green ✅ again.
 
 ---
 
 ## Golden rules
 - **Never commit secrets.** Passwords, API keys and `.env` files never go in GitHub.
-- **Never push to `main`.** Everything goes through a pull request.
+- **Pull before you start**, so you're working on the latest version.
+- Only edit **your own** card file.
 - If Claude mentions **force push**, **reset** or **delete branch**: stop and ask the lab admin.
 
 ## Stuck?
-Tell Claude exactly what you see ("The check has a red cross and says ...") and ask it to explain. Still stuck? Ask the lab admin.
+Tell Claude exactly what you see ("The push was rejected and it says ...") and ask it to explain. Still stuck? Ask the lab admin.
