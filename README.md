@@ -1,6 +1,6 @@
 # Big Migration Lab 🧪
 
-A safe practice repo for learning the basics of Git and GitHub: **get the code, run it on your computer, change it, push it, and pull everyone else's changes**. Breaking things here is expected.
+A safe practice repo for learning the basics of Git and GitHub: **get the code, run it on your computer, make a branch, open a pull request, and pull everyone else's changes**. Breaking things here is expected.
 
 The app is the **Big 3 Crew Wall**: a page of cards, one per person. Your first job is to add yours.
 
@@ -17,10 +17,11 @@ npm test     # checks every card, same as GitHub and Vercel do
 ```
 
 ## How changes go live
-There's one branch, `main`. When you push to it:
-1. GitHub runs `npm test` (see the **Actions** tab: ✅ or ❌).
-2. Vercel runs the same check, then updates the live site in about a minute.
-3. If a card is broken, Vercel doesn't update. The live site keeps the last good version until someone pushes a fix.
+`main` is the live site. Nobody pushes to it directly:
+1. Make a branch (`feature/<your-name>-card`), change it, push it.
+2. Open **one pull request into `main`**. GitHub runs `npm test` (✅ or ❌), and Vercel comments with a **preview link** of your change.
+3. Once it's approved and merged, Vercel updates the live site in about a minute.
+4. If a card is broken, the check goes red and Vercel won't deploy it. The live site keeps the last good version.
 
 ## What's in here
 | Path | What it is |
@@ -30,5 +31,5 @@ There's one branch, `main`. When you push to it:
 | `server.js` | The tiny local web server behind `npm start` |
 | `api/`, `lib/`, `vercel.json` | How the app runs on Vercel |
 | `scripts/check.js` | The "robot checker" behind `npm test` |
-| `.github/` | The automatic check on every push |
+| `.github/` | The automatic check on every PR, and the PR template |
 | `CLAUDE.md` | Instructions Claude reads when you open this folder in Claude Code |
